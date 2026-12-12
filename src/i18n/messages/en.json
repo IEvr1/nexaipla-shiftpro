@@ -1,0 +1,230 @@
+{
+  "metadata": {
+    "home": {
+      "title": "NexAIpla ShiftPro — Smarter shifts. Better teams.",
+      "description": "Multi-tenant workforce scheduling for healthcare, hospitality, security, and shift-based teams. Configurable rules, manager-gated publishing, English and Greek UI."
+    },
+    "features": {
+      "title": "Features",
+      "description": "Scheduling engine, validation, multi-tenant security, and manager controls built for regulated shift work."
+    },
+    "industries": {
+      "title": "Industries",
+      "description": "ShiftPro adapts to hospitals, hotels, elderly care, security, retail, and more — one platform, your policies."
+    },
+    "pricing": {
+      "title": "Pricing",
+      "description": "Transparent plans in EUR. Billing remains in Stripe test mode until explicitly authorized."
+    },
+    "demo": {
+      "title": "Product demo",
+      "description": "Explore ShiftPro with synthetic demo data. Solver optimization ships incrementally."
+    },
+    "faq": {
+      "title": "FAQ",
+      "description": "Common questions about ShiftPro scheduling, security, and rollout."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Reach the NexAIpla team about ShiftPro pilots and partnerships."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "Privacy practices for NexAIpla ShiftPro (legal review required before production)."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "Terms of use for NexAIpla ShiftPro (legal review required before production)."
+    },
+    "industry": {
+      "healthcare": {
+        "title": "Healthcare scheduling",
+        "description": "Shift planning for hospitals and clinics with strict coverage and rest rules."
+      },
+      "hospitality": {
+        "title": "Hospitality scheduling",
+        "description": "Flexible rosters for hotels, restaurants, and front-of-house teams."
+      },
+      "elderlyCare": {
+        "title": "Elderly care scheduling",
+        "description": "Reliable staffing for nursing homes with skill mix and continuity preferences."
+      },
+      "security": {
+        "title": "Security scheduling",
+        "description": "24/7 post coverage with compliance-friendly shift patterns."
+      }
+    }
+  },
+  "nav": {
+    "features": "Features",
+    "industries": "Industries",
+    "pricing": "Pricing",
+    "demo": "Demo",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "signIn": "Sign in",
+    "startTrial": "Start trial",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "footer": {
+    "tagline": "Workforce scheduling built for teams that never stop.",
+    "product": "Product",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "copyright": "© {year} NexAIpla"
+  },
+  "hero": {
+    "eyebrow": "Workforce scheduling SaaS",
+    "title": "Smarter shifts. Better teams.",
+    "subtitle": "Configure policies once, publish with confidence. Department managers control the roster; employees see what matters — with independent validation before every publish.",
+    "ctaPrimary": "Start Free Trial",
+    "ctaSecondary": "Explore Interactive Demo",
+    "note": "Demo workspaces use synthetic data. Solver optimization and live billing roll out per PROGRESS.md."
+  },
+  "industryCards": {
+    "title": "Built for shift-heavy industries",
+    "healthcare": {
+      "title": "Healthcare",
+      "body": "Coverage minimums, rest periods, and skill rules for clinical teams."
+    },
+    "hospitality": {
+      "title": "Hospitality",
+      "body": "Peak-hour staffing and fair rotation across departments."
+    },
+    "elderlyCare": {
+      "title": "Elderly care",
+      "body": "Continuity of care with dependable shift patterns."
+    },
+    "security": {
+      "title": "Security",
+      "body": "Round-the-clock posts with auditable publish history."
+    }
+  },
+  "featuresSection": {
+    "title": "Everything you need to run shifts",
+    "multiTenant": {
+      "title": "Multi-tenant security",
+      "body": "Clerk authentication, application RBAC, and PostgreSQL row-level security per organization."
+    },
+    "managerGate": {
+      "title": "Manager-gated editing",
+      "body": "Only active department managers can publish schedules or apply exceptions."
+    },
+    "rules": {
+      "title": "Rule-based engine",
+      "body": "60+ catalogued rule types compiled to OR-Tools constraints with a separate validator."
+    },
+    "versioning": {
+      "title": "Versioning & audit",
+      "body": "Immutable published versions so teams always know what was live and when."
+    },
+    "i18n": {
+      "title": "English & Greek",
+      "body": "Localized marketing and app UI — one language per screen, EUR and 24-hour time defaults."
+    },
+    "manual": {
+      "title": "Manual control",
+      "body": "Auto-generate drafts, then edit assignments before publish — no black-box-only workflows."
+    }
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "step1": {
+      "title": "Define structure",
+      "body": "Organizations, locations, departments, and employees with roles from your directory."
+    },
+    "step2": {
+      "title": "Configure rules",
+      "body": "Pick from the rule catalog and tune soft preferences per department."
+    },
+    "step3": {
+      "title": "Generate & refine",
+      "body": "Run the solver for a draft schedule, adjust in the manual editor, then validate."
+    },
+    "step4": {
+      "title": "Publish",
+      "body": "Managers publish immutable versions; employees see shifts in their portal."
+    }
+  },
+  "manualControl": {
+    "title": "Stay in control of every assignment",
+    "body": "ShiftPro is designed for real coordinators — drag-and-drop editing (UI-3), validation feedback, and explicit publish steps. Automatic suggestions never bypass your approval.",
+    "badge": "Demo UI in Phase UI-1"
+  },
+  "employeePreview": {
+    "title": "What employees see",
+    "body": "A focused mobile-friendly view of upcoming shifts, swap requests (future), and notifications — without manager-only controls.",
+    "badge": "Preview — backend in later phases"
+  },
+  "pricing": {
+    "title": "Simple pricing in EUR",
+    "subtitle": "Employee limits per organization. Billing stays in Stripe test mode until authorized.",
+    "perMonth": "/ month",
+    "employees": "Up to {count} employees",
+    "unlimited": "Custom scale",
+    "custom": "Custom",
+    "cta": {
+      "trial": "Start trial",
+      "contact": "Contact sales"
+    },
+    "plans": {
+      "starter": { "name": "Starter" },
+      "pro": { "name": "Professional" },
+      "business": { "name": "Business" },
+      "enterprise": { "name": "Enterprise" }
+    }
+  },
+  "faqSection": {
+    "title": "Frequently asked questions",
+    "items": {
+      "q1": "Is ShiftPro only for hospitals?",
+      "a1": "No. The same engine supports healthcare, hospitality, security, retail, and other shift-based operations with configurable rules.",
+      "q2": "Does the AI replace managers?",
+      "a2": "No. Managers approve every publish. The solver proposes drafts; validation blocks invalid schedules.",
+      "q3": "Which languages are supported?",
+      "a3": "English and Greek for marketing and product UI. Each screen uses a single locale.",
+      "q4": "Can I try it without live billing?",
+      "a4": "Yes. Trials use Stripe test mode until production billing is explicitly enabled."
+    }
+  },
+  "ctaFinal": {
+    "title": "Ready to plan smarter shifts?",
+    "subtitle": "Create an account and explore the demo workspace with synthetic data.",
+    "primary": "Start free trial",
+    "secondary": "Talk to us"
+  },
+  "preview": {
+    "demoLabel": "Demo preview",
+    "department": "Emergency · Week 12",
+    "published": "Draft · not published",
+    "validation": "Validation: 0 blocking issues (sample)"
+  },
+  "demoPage": {
+    "title": "Explore ShiftPro",
+    "body": "The demo workspace uses synthetic employees and shifts. Scheduling APIs and the solver connect in later backend phases.",
+    "cta": "Open demo workspace",
+    "note": "Requires sign-in. Membership checks activate when Neon is configured."
+  },
+  "contactPage": {
+    "title": "Contact NexAIpla",
+    "body": "Questions about pilots, security reviews, or partnerships:",
+    "email": "info@nexaipla.com"
+  },
+  "featuresPage": {
+    "intro": "ShiftPro combines tenant isolation, a configurable rule catalog, and manager-gated publishing in one Next.js application deployed on Vercel."
+  },
+  "industriesPage": {
+    "intro": "Choose your industry to see typical scheduling priorities. Configuration always remains under your control."
+  },
+  "legal": {
+    "privacyPlaceholder": "Placeholder — legal review required before production. See PRIVACY_REQUIREMENTS.md in the repository for engineering controls.",
+    "termsPlaceholder": "Placeholder — legal review required before production. See repository legal docs before go-live."
+  },
+  "auth": {
+    "backHome": "Back to home",
+    "signInTitle": "Sign in to ShiftPro",
+    "signUpTitle": "Create your ShiftPro account"
+  }
+}

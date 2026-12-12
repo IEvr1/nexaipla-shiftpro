@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NexAIpla ShiftPro
 
-## Getting Started
+Production-oriented, multi-tenant workforce scheduling and shift management SaaS.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Web:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui
+- **Data:** Neon PostgreSQL, Drizzle ORM, row-level security
+- **Auth:** Clerk (identity only — orgs/roles in Postgres)
+- **Solver:** Python, FastAPI, OR-Tools CP-SAT on Cloud Run (Phase 4+)
+- **Billing:** Stripe (test mode until authorized)
+- **Hosting:** Vercel
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Documentation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Document | Purpose |
+|----------|---------|
+| [MASTER_SPECIFICATION.md](./MASTER_SPECIFICATION.md) | Product brief reference |
+| [ARCHITECTURE.md](./ARCHITECTURE.md) | System design |
+| [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md) | Tables and RLS |
+| [AUTHORIZATION_MATRIX.md](./AUTHORIZATION_MATRIX.md) | RBAC |
+| [RULE_CATALOG.md](./RULE_CATALOG.md) | 60+ rule types |
+| [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md) | Backend phases |
+| [FRONTEND_ROADMAP.md](./FRONTEND_ROADMAP.md) | UI phases UI-0–UI-5 |
+| [UI_DESIGN_SYSTEM.md](./UI_DESIGN_SYSTEM.md) | Brand, tokens, components |
+| [PROGRESS.md](./PROGRESS.md) | Backend progress |
+| [UI_PROGRESS.md](./UI_PROGRESS.md) | Frontend progress |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local development
 
-## Learn More
+1. Copy environment variables:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Add [Clerk](https://clerk.com) keys and [Neon](https://neon.tech) `DATABASE_URL` / `DATABASE_URL_DIRECT`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Install and run:
 
-## Deploy on Vercel
+   ```bash
+   npm install
+   npm run db:generate
+   npm run db:migrate
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Apply RLS SQL manually after migrations:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   `drizzle/rls/001_tenant_policies.sql`
+
+5. Tests:
+
+   ```bash
+   npm test
+   npm run lint
+   ```
+
+## Project status
+
+**Phase 0** documentation complete. **Phase 1** foundation in progress (see [PROGRESS.md](./PROGRESS.md)). Features are not production-ready until acceptance criteria in the master specification are met.
+
+## Synthetic data
+
+Use generated employees only in development. Do not copy production HR data into dev branches.

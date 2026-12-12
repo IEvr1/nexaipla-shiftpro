@@ -1,0 +1,17 @@
+{
+  "name": "NexAIpla ShiftPro",
+  "short_name": "ShiftPro",
+  "description": "Workforce scheduling for shift-based teams",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#163B65",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/brand/logo-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

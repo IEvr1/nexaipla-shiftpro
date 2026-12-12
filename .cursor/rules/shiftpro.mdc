@@ -1,0 +1,16 @@
+---
+description: NexAIpla ShiftPro SaaS — stack, tenancy, and phase discipline
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# ShiftPro engineering rules
+
+- Stack: Next.js App Router, Drizzle, Neon, Clerk (auth only), Tailwind/shadcn, Python OR-Tools solver on Cloud Run, Stripe test mode.
+- Multi-tenant: never trust client `organizationId`; resolve tenant from session + membership; enforce RLS context on DB.
+- Scheduling edits: require active `department_manager_assignments`; org admin alone is insufficient.
+- Rules: no arbitrary user code; JSONB with schema versions; validator independent of solver.
+- Do not claim features complete without tests; update PROGRESS.md and TEST_RESULTS.md with real outcomes.
+- No Supabase. No live Stripe/production deploy without user authorization.
+- Prefer EU regions; synthetic dev data only.
