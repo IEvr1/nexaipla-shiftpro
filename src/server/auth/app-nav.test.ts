@@ -18,6 +18,7 @@ describe("filterNavItemsForUser", () => {
       isActiveManager: false,
     }).map((i) => i.key);
     expect(keys).toContain("employees");
+    expect(keys).toContain("rules");
     expect(keys).not.toContain("scheduling");
   });
 

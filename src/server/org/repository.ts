@@ -9,6 +9,7 @@ import {
   organizations,
 } from "@/server/db/schema";
 import type { MembershipRole } from "@/server/auth/rbac";
+import { seedAbsenceTypesForOrg } from "@/server/scheduling/absence-seed";
 
 export async function findOrganizationBySlug(slug: string) {
   const db = getDb();
@@ -66,6 +67,8 @@ export async function createOrganizationWithAdmin(input: {
     role: "org_admin" satisfies MembershipRole,
     status: "active",
   });
+
+  await seedAbsenceTypesForOrg(db, org.id);
 
   return org;
 }

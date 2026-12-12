@@ -11,7 +11,8 @@ Last updated: 2026-12-12
 | Mobile collapsible nav | ✅ |
 | Onboarding wizard steps 1–4 (DB-backed) | ✅ `/org/[slug]/onboarding` |
 | Overview dashboard + metrics | ✅ `/org/[slug]/overview` |
-| Module placeholders (scheduling, rules, …) | ✅ Labeled incomplete |
+| Module placeholders (scheduling editor, reports, …) | ✅ Labeled incomplete |
+| Phase 3 scheduling config UI (shift types, staffing, rules, exceptions) | ✅ See PROGRESS Step 6 |
 | Scheduling hidden for org admin w/o manager assignment | ✅ |
 
 ### Manual checklist (local / preview)
@@ -32,6 +33,6 @@ See [UI_AUDIT_REPORT.md](./UI_AUDIT_REPORT.md) and `docs/screenshots/audit-2026-
 | Command | Result (2026-12-12) |
 |---------|---------------------|
 | `npm run lint` | Pass |
-| `npm run test` | 21 pass, 1 skipped |
+| `npm run test` | 30 pass, 1 skipped |
 | `npm run build` | Pass |
 | `npm run test:audit-screenshots` | 12/12 |

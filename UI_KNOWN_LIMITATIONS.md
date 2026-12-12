@@ -3,10 +3,17 @@
 ## Demo / stub surfaces
 
 - **Hero & demo previews** use synthetic employees/shifts (`HeroProductPreview`, `ScheduleGridPreview`, `MobileSchedulePreview` from `demo-preview-data.ts`). Not loaded from Neon.
-- **Org workspace** (`/org/[slug]`) shows slug only; membership and schedule APIs pending Phase 1 DB wiring.
+- **Org workspace** without `DATABASE_URL` shows demo banners on scheduling pages; forms do not persist.
 - **Demo workspace link** (`/org/demo-hospital`) requires Clerk; may 404 until org exists in database.
 - **Pricing** displays configured EUR amounts; Stripe checkout not connected in UI.
 - **Employee/mobile preview** on home uses `MobileSchedulePreview` (synthetic); not a live employee portal.
+
+## Scheduling (Phase 3)
+
+- **Rule builder Advanced mode** is a stub; Basic mode implements three catalog rules with typed parameters only.
+- **Solver / publish validation** labeled incomplete — ships Phase 4 (`scheduling.phase4Note` in UI copy).
+- **Org app i18n** loads `scheduling.*` strings from `en.json`/`el.json` via org `default_locale`; full org UI localization is incremental.
+- **Shift type color** uses native color input; stored as `#RRGGBB`.
 
 ## i18n
 
@@ -19,5 +26,4 @@
 
 ## Not in UI-1
 
-- Authenticated app shell (UI-2)
-- Playwright screenshot pipeline (UI-5)
+- Playwright screenshot pipeline refresh for new org routes (UI-5)

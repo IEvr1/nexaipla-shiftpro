@@ -1,9 +1,20 @@
 import Link from "next/link";
+import {
+  getSchedulingMessages,
+  resolveOrgLocale,
+} from "@/i18n/org-messages";
+import { requireOrgWorkspaceContext } from "@/server/org/context";
+import { getOrganizationSettings } from "@/server/org/repository";
 
 type OrgSettingsProps = PageProps<"/org/[slug]/settings">;
 
 export default async function OrgSettingsPage({ params }: OrgSettingsProps) {
   const { slug } = await params;
+  const ctx = await requireOrgWorkspaceContext(slug);
+  const settings = ctx
+    ? await getOrganizationSettings(ctx.organization.id)
+    : null;
+  const m = getSchedulingMessages(resolveOrgLocale(settings?.defaultLocale));
 
   return (
     <div className="space-y-6">
@@ -12,6 +23,14 @@ export default async function OrgSettingsPage({ params }: OrgSettingsProps) {
         <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
           Billing, locations, and member management will live here. Phase 1
           profile and billing placeholders — onboarding persists core setup.
+        </p>
+        <p className="mt-4">
+          <Link
+            href={`/org/${slug}/settings/shifts`}
+            className="font-medium text-emerald-700 underline dark:text-emerald-400"
+          >
+            {m.shiftTypes.title}
+          </Link>
         </p>
       </section>
 

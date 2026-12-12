@@ -10,57 +10,60 @@ Last updated: 2026-12-12
 
 **Phase 0** — ✅ Complete  
 **Phase 1** — ✅ Complete (code); ⏳ Neon migrate/RLS apply in target env  
-**Phase 2** — ✅ MVP employees/invites/import (code)
+**Phase 2** — ✅ MVP employees/invites/import (code)  
+**Phase 3** — ✅ Scheduling foundation (code); ⏳ DB migrate when `DATABASE_URL` set
 
-## Step 2 — Phase 1 backend foundation ✅
+## Step 6 — Phase 3 scheduling foundation ✅
 
 | Item | Status | Evidence |
 |------|--------|----------|
-| `.env.local` DATABASE_URL | ⏳ Blocker | Only `VERCEL_OIDC_TOKEN` present locally |
-| `npm run db:migrate` | ⏳ Skipped | `drizzle-kit migrate` — empty `url` |
-| RLS SQL | ✅ Documented | `scripts/apply-rls.md` + `drizzle/rls/001_tenant_policies.sql` |
-| Org create + membership | ✅ | `createOrganizationAction`, `createOrganizationWithAdmin` |
-| `ensureUserFromClerk()` | ✅ | `src/server/users/ensure-user.ts`, `POST /api/users/sync` |
-| `/org/[slug]` layout guards | ✅ | slug → org, membership, `notFound` / forbidden |
-| Slug + membership tests | ✅ | `org-slug.test.ts`, `membership-access.test.ts` |
-| `npm run test` / lint / build | ✅ | 21 pass, 1 skipped integration; build pass |
+| Drizzle scheduling tables | ✅ | `src/server/db/schema/scheduling.ts` |
+| Migration SQL | ✅ | `drizzle/0002_overjoyed_boomerang.sql` |
+| RLS policies (scheduling) | ✅ | `drizzle/rls/002_scheduling_policies.sql` |
+| Zod validators | ✅ | `src/server/scheduling/validators.ts` |
+| Rule parameter schemas + stubs | ✅ | `src/server/scheduling/rule-schemas/*` |
+| Server actions | ✅ | `shift-types`, `staffing`, `scheduling-rules`, `rule-exceptions` |
+| UI routes | ✅ | See manual smoke below |
+| Vitest (scheduling) | ✅ | `rule-schemas.test.ts`, `validators.test.ts`, `scheduling-access.test.ts` |
+| i18n en/el keys | ✅ | `scheduling.*` in `src/i18n/messages/` |
+| `npm run test` / lint / build | ✅ | 30 pass, 1 skipped integration; build pass |
 
-## Step 5 — Phase 2 employees ✅ (MVP)
+### Routes (AppShell)
 
-| Item | Status |
-|------|--------|
-| Employee directory + search | ✅ `/org/[slug]/employees` |
-| Add employee | ✅ `/employees/new` |
-| Invitations table + migration | ✅ `0001_employee_invitations.sql` |
-| Invite link (hashed token) | ✅ `src/server/invitations/tokens.ts` + tests |
-| CSV template + import UI | ✅ API template + client preview/commit |
-| Employee mobile `/me` | ✅ Synthetic week stub, read-only |
+| Path | Purpose |
+|------|---------|
+| `/org/[slug]/settings/shifts` | Org admin — shift type CRUD |
+| `/org/[slug]/departments` | Links to per-dept staffing |
+| `/org/[slug]/departments/[deptId]/staffing` | Staffing requirements |
+| `/org/[slug]/rules` | Rule builder MVP (3 catalog types) |
+| `/org/[slug]/exceptions` | Exception list + create |
+
+### Manual smoke (when DB + Clerk configured)
+
+1. Sign in → open org workspace with `org_admin` membership.
+2. **Settings → Shift types** — create `DAY` shift (08:00–16:00), assign departments if present.
+3. **Departments** — open **Staffing** for a department; add weekday min staff for `DAY`.
+4. **Rules** — add `min_rest_between_shifts` (org scope); list shows saved row.
+5. **Exceptions** — create dated exception; appears in list.
+6. As employee (non-manager): Rules/Exceptions nav hidden or redirects to overview.
+
+### Phase 4 (not in this step)
+
+- OR-Tools solver · full validation pipeline · publish gate · schedule editor
 
 ## Blockers (unchanged for local dev)
 
 | Blocker | Impact |
 |---------|--------|
-| Missing `DATABASE_URL` / `DATABASE_URL_DIRECT` | Migrate, membership, CRUD run in preview/demo mode |
+| Missing `DATABASE_URL` / `DATABASE_URL_DIRECT` | `db:migrate`, persistence, membership integration |
 | Missing `CLERK_*` | Full auth on localhost; production has Vercel env |
 
-### SQL smoke (when DB available)
-
-```sql
-SELECT o.slug, m.role, m.status
-FROM organizations o
-JOIN memberships m ON m.organization_id = o.id
-LIMIT 5;
-```
+After `DATABASE_URL` is set: `npm run db:migrate`, then apply `drizzle/rls/001_tenant_policies.sql` and `002_scheduling_policies.sql`.
 
 ## Test results (actual)
 
 | Date | Suite | Result |
 |------|-------|--------|
-| 2026-12-12 | Vitest | 21 pass, 1 skipped (`membership.integration.test.ts`) |
+| 2026-12-12 | Vitest | 30 pass, 1 skipped (`membership.integration.test.ts`) |
 | 2026-12-12 | ESLint | Pass |
 | 2026-12-12 | `next build` | Pass |
-| 2026-12-12 | Playwright audit | 12/12 screenshots |
-
-## Recommended Step 6
-
-Phase 3 scheduling foundation: shift types schema, staffing requirements UI stub, wire department-scoped schedule read model (no edit toolbar until manager assignment).

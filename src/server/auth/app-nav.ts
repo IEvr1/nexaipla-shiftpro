@@ -5,6 +5,8 @@ export type AppNavItem = {
   href: (slug: string) => string;
   roles: MembershipRole[] | "all_members";
   requiresManager?: boolean;
+  /** Visible to org admins and active department managers */
+  managerOrAdmin?: boolean;
 };
 
 export const APP_NAV_ITEMS: AppNavItem[] = [
@@ -37,13 +39,15 @@ export const APP_NAV_ITEMS: AppNavItem[] = [
     key: "rules",
     label: "Rules",
     href: (slug) => `/org/${slug}/rules`,
-    roles: ["org_admin"],
+    roles: "all_members",
+    managerOrAdmin: true,
   },
   {
     key: "exceptions",
     label: "Exceptions",
     href: (slug) => `/org/${slug}/exceptions`,
-    roles: ["org_admin"],
+    roles: "all_members",
+    managerOrAdmin: true,
   },
   {
     key: "requests",
@@ -76,6 +80,13 @@ export function filterNavItemsForUser(input: {
       }
     }
     if (item.requiresManager && !input.isActiveManager) {
+      return false;
+    }
+    if (
+      item.managerOrAdmin &&
+      !input.isActiveManager &&
+      input.membershipRole !== "org_admin"
+    ) {
       return false;
     }
     return true;

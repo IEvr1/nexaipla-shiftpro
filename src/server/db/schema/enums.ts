@@ -30,3 +30,29 @@ export const employeeStatusEnum = pgEnum("employee_status", [
   "active",
   "inactive",
 ]);
+
+export const ruleClassificationEnum = pgEnum("rule_classification", [
+  "mandatory_hard",
+  "configurable_hard",
+  "soft",
+]);
+
+export const ruleScopeTypeEnum = pgEnum("rule_scope_type", [
+  "organization",
+  "location",
+  "department",
+  "employee",
+]);
+
+export const staffingDayPatternEnum = pgEnum("staffing_day_pattern", [
+  "all",
+  "weekdays",
+  "weekend",
+  "mon",
+  "tue",
+  "wed",
+  "thu",
+  "fri",
+  "sat",
+  "sun",
+]);
