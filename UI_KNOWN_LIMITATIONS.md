@@ -11,7 +11,9 @@
 ## Scheduling (Phase 3)
 
 - **Rule builder Advanced mode** is a stub; Basic mode implements three catalog rules with typed parameters only.
-- **Solver / publish validation** labeled incomplete — ships Phase 4 (`scheduling.phase4Note` in UI copy).
+- **Solver** requires local/Cloud Run service (`SOLVER_SERVICE_URL`); Vercel does not run OR-Tools inline.
+- **Publish workflow / manual editor** not shipped — draft grid + Generate only (Phase 5 starter).
+- **Validation** covers three MVP rule types in TS; full catalog still incremental.
 - **Org app i18n** loads `scheduling.*` strings from `en.json`/`el.json` via org `default_locale`; full org UI localization is incremental.
 - **Shift type color** uses native color input; stored as `#RRGGBB`.
 

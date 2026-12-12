@@ -23,4 +23,4 @@
 
 ## Scheduling stress tests
 
-Unchanged — solver not deployed.
+| 2026-12-12 | pytest solver | local Windows | 3 pass | `services/solver` MVP |

@@ -229,7 +229,7 @@
   },
   "scheduling": {
     "demoNoDb": "Demo mode — database not configured; forms are visible but not persisted.",
-    "phase4Note": "Full solver validation and publish checks ship in Phase 4.",
+    "phase4Note": "MVP solver and draft validation are available; full publish gate ships in Phase 5.",
     "shiftTypes": {
       "title": "Shift types",
       "subtitle": "Org-wide shift templates with colors and paid minutes.",
@@ -276,6 +276,19 @@
         "sat": "Saturday",
         "sun": "Sunday"
       }
+    },
+    "schedule": {
+      "title": "Department schedule",
+      "subtitle": "Read-only month view (draft assignments from solver).",
+      "link": "Schedule",
+      "generate": "Generate schedule",
+      "generating": "Running solver…",
+      "jobStatus": "Job status",
+      "solverStatus": "Solver status",
+      "emptyGrid": "No assignments for this period yet. Active managers can run Generate.",
+      "readOnly": "Read-only — active department manager required to generate.",
+      "periodLabel": "Period",
+      "demoNoDb": "Demo mode — configure DATABASE_URL and SOLVER_SERVICE_URL to persist and generate."
     },
     "rules": {
       "title": "Scheduling rules",

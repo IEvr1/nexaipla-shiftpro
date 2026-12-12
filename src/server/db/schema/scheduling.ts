@@ -15,11 +15,16 @@ import {
 import {
   organizations,
   departments,
+  employees,
   users,
 } from "./core";
 import {
+  assignmentSourceEnum,
   ruleClassificationEnum,
   ruleScopeTypeEnum,
+  scheduleModeEnum,
+  scheduleVersionStateEnum,
+  solverJobStatusEnum,
   staffingDayPatternEnum,
 } from "./enums";
 
@@ -186,6 +191,158 @@ export const ruleExceptions = pgTable(
       .defaultNow(),
   },
   (t) => [index("rule_exceptions_org_idx").on(t.organizationId)],
+);
+
+export const schedules = pgTable(
+  "schedules",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    organizationId: uuid("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    departmentId: uuid("department_id")
+      .notNull()
+      .references(() => departments.id, { onDelete: "cascade" }),
+    periodStart: date("period_start").notNull(),
+    periodEnd: date("period_end").notNull(),
+    mode: scheduleModeEnum("mode").notNull().default("automatic"),
+    currentVersionId: uuid("current_version_id"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("schedules_dept_period_unique").on(
+      t.departmentId,
+      t.periodStart,
+      t.periodEnd,
+    ),
+    index("schedules_org_idx").on(t.organizationId),
+  ],
+);
+
+export const scheduleVersions = pgTable(
+  "schedule_versions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    scheduleId: uuid("schedule_id")
+      .notNull()
+      .references(() => schedules.id, { onDelete: "cascade" }),
+    versionNumber: integer("version_number").notNull(),
+    state: scheduleVersionStateEnum("state").notNull().default("draft"),
+    createdByUserId: uuid("created_by_user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    changeReason: text("change_reason"),
+    snapshotConfigHash: text("snapshot_config_hash"),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("schedule_version_unique").on(t.scheduleId, t.versionNumber),
+    index("schedule_versions_schedule_idx").on(t.scheduleId),
+  ],
+);
+
+export const shiftAssignments = pgTable(
+  "shift_assignments",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    scheduleVersionId: uuid("schedule_version_id")
+      .notNull()
+      .references(() => scheduleVersions.id, { onDelete: "cascade" }),
+    organizationId: uuid("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    employeeId: uuid("employee_id")
+      .notNull()
+      .references(() => employees.id, { onDelete: "cascade" }),
+    shiftTypeId: uuid("shift_type_id")
+      .notNull()
+      .references(() => shiftTypes.id, { onDelete: "cascade" }),
+    departmentId: uuid("department_id")
+      .notNull()
+      .references(() => departments.id, { onDelete: "cascade" }),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
+    endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
+    source: assignmentSourceEnum("source").notNull().default("manual"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("shift_assignments_version_idx").on(t.scheduleVersionId),
+    index("shift_assignments_org_idx").on(t.organizationId),
+    index("shift_assignments_employee_time_idx").on(
+      t.employeeId,
+      t.startsAt,
+    ),
+  ],
+);
+
+export const solverJobs = pgTable(
+  "solver_jobs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    idempotencyKey: text("idempotency_key").notNull(),
+    organizationId: uuid("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    departmentId: uuid("department_id")
+      .notNull()
+      .references(() => departments.id, { onDelete: "cascade" }),
+    status: solverJobStatusEnum("status").notNull().default("queued"),
+    solverStatus: text("solver_status"),
+    inputSnapshot: jsonb("input_snapshot")
+      .$type<Record<string, unknown>>()
+      .notNull(),
+    resultPayload: jsonb("result_payload").$type<Record<string, unknown>>(),
+    timeLimitSeconds: integer("time_limit_seconds").notNull().default(120),
+    errorMessage: text("error_message"),
+    createdByUserId: uuid("created_by_user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("solver_jobs_idempotency_unique").on(
+      t.organizationId,
+      t.idempotencyKey,
+    ),
+    index("solver_jobs_org_status_idx").on(
+      t.organizationId,
+      t.status,
+      t.createdAt,
+    ),
+  ],
+);
+
+export const solverRuns = pgTable(
+  "solver_runs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    solverJobId: uuid("solver_job_id")
+      .notNull()
+      .references(() => solverJobs.id, { onDelete: "cascade" }),
+    solverStatus: text("solver_status").notNull(),
+    resultPayload: jsonb("result_payload").$type<Record<string, unknown>>(),
+    diagnostics: jsonb("diagnostics").$type<Record<string, unknown>>(),
+    startedAt: timestamp("started_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+  },
+  (t) => [index("solver_runs_job_idx").on(t.solverJobId)],
 );
 
 export const absenceTypes = pgTable(

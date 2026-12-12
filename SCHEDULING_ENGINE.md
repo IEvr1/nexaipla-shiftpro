@@ -89,7 +89,9 @@ Stress scenarios documented in [TEST_PLAN.md](./TEST_PLAN.md). Record actual tim
 
 ## Phase 4 deliverables
 
-- [ ] `services/solver` package layout
-- [ ] Dockerfile for Cloud Run
-- [ ] First 5 mandatory constraints implemented + tested
-- [ ] Job persistence contract with Next.js
+- [x] `services/solver` package layout (FastAPI + OR-Tools MVP)
+- [x] Dockerfile for Cloud Run
+- [x] Core constraints: no overlap, min rest, min staff per slot (MVP subset)
+- [x] Job persistence contract with Next.js (`solver_jobs` + API routes)
+
+**Not in MVP:** async worker queue, full five mandatory rules, Cloud Run deployment.

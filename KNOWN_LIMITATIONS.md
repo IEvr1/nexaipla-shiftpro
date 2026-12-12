@@ -1,6 +1,6 @@
 # NexAIpla ShiftPro — Known Limitations
 
-Last updated: 2026-12-12
+Last updated: 2026-12-12 (Phase 4/5 MVP)
 
 ## Product (by design / not yet built)
 
@@ -11,7 +11,7 @@ Last updated: 2026-12-12
 | AI natural-language rules | Not implemented; future optional feature |
 | Push / SMS notifications | In-app + email first |
 | Leave balances | Only if entitlement model configured |
-| Solver hosting | Cloud Run not deployed until Phase 4 |
+| Solver hosting | Local/dev only; Cloud Run not deployed |
 | Billing | Live Stripe not enabled until authorized |
 | PWA offline | Full offline scheduling not supported |
 
@@ -25,7 +25,8 @@ Last updated: 2026-12-12
 | Playwright | Audit screenshot script only (`npm run test:audit-screenshots`) |
 | Employee invite accept flow | Link generated; `/invite/employee` acceptance UI not built |
 | XLSX import | CSV only for MVP |
-| Scheduling / departments CRUD pages | Placeholder modules except onboarding |
+| Schedule editor | Read-only month grid; no manual cell edit or publish yet |
+| Solver | In-memory job store in Python MVP; DB tracks jobs in Postgres |
 
 ## Performance
 

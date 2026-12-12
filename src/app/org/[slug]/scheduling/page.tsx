@@ -25,7 +25,7 @@ export default async function SchedulingPage({ params }: Props) {
   return (
     <PlaceholderModulePage
       title="Scheduling"
-      description="Manual schedule editor and publish workflow arrive in Phase 5. No edit toolbar is shown for org admins without an active manager assignment."
+      description="Pick a department under Departments → Schedule for the read-only month grid and Generate (solver). Manual editing and publish remain Phase 5 follow-ups."
     />
   );
 }

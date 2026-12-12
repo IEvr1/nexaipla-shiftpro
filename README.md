@@ -46,7 +46,9 @@ Production-oriented, multi-tenant workforce scheduling and shift management SaaS
    npm run dev
    ```
 
-4. Apply Drizzle migrations (`0000`, `0001`, `0002` scheduling), then RLS `001` + `002` — see [scripts/apply-rls.md](./scripts/apply-rls.md).
+4. Apply Drizzle migrations (`0000`–`0003`), then RLS `001`–`003` — see [scripts/apply-rls.md](./scripts/apply-rls.md).
+
+   **Solver (local):** see [services/solver/README.md](./services/solver/README.md). Set `SOLVER_SERVICE_URL` and `SOLVER_SERVICE_SECRET` in `.env.local`.
 
 5. Tests:
 
@@ -69,6 +71,7 @@ Production-oriented, multi-tenant workforce scheduling and shift management SaaS
 | `/org/{slug}/departments/{id}/staffing` | Staffing requirements |
 | `/org/{slug}/rules` | Scheduling rules MVP |
 | `/org/{slug}/exceptions` | Manual exceptions |
+| `/org/{slug}/departments/{id}/schedule` | Month grid + Generate (dept manager) |
 
 Without `DATABASE_URL` / Clerk keys, org features run in preview mode or fail auth — configure `.env.local` and Vercel env vars.
 

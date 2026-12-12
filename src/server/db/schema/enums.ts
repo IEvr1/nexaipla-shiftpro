@@ -56,3 +56,30 @@ export const staffingDayPatternEnum = pgEnum("staffing_day_pattern", [
   "sat",
   "sun",
 ]);
+
+export const solverJobStatusEnum = pgEnum("solver_job_status", [
+  "queued",
+  "running",
+  "completed",
+  "failed",
+  "cancelled",
+]);
+
+export const scheduleModeEnum = pgEnum("schedule_mode", [
+  "automatic",
+  "semi_automatic",
+  "manual",
+]);
+
+export const scheduleVersionStateEnum = pgEnum("schedule_version_state", [
+  "draft",
+  "generating",
+  "published",
+  "superseded",
+]);
+
+export const assignmentSourceEnum = pgEnum("assignment_source", [
+  "solver",
+  "manual",
+  "import",
+]);

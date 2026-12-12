@@ -45,12 +45,20 @@ export default async function DepartmentsPage({ params }: DepartmentsPageProps) 
               <span className="text-sm font-medium">
                 {d.name} <span className="text-zinc-500">({d.code})</span>
               </span>
-              <Link
-                href={`/org/${slug}/departments/${d.id}/staffing`}
-                className="text-sm font-medium text-emerald-700 underline dark:text-emerald-400"
-              >
-                {m.staffing.link}
-              </Link>
+              <span className="flex gap-4">
+                <Link
+                  href={`/org/${slug}/departments/${d.id}/schedule`}
+                  className="text-sm font-medium text-emerald-700 underline dark:text-emerald-400"
+                >
+                  {m.schedule.title}
+                </Link>
+                <Link
+                  href={`/org/${slug}/departments/${d.id}/staffing`}
+                  className="text-sm font-medium text-emerald-700 underline dark:text-emerald-400"
+                >
+                  {m.staffing.link}
+                </Link>
+              </span>
             </li>
           ))
         )}
