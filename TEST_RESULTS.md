@@ -1,27 +1,26 @@
 # NexAIpla ShiftPro — Test Results
 
-Record **actual** measured results only. Do not fabricate benchmarks.
+## Last run — 2026-12-12
 
-## Last run
+| Suite | Environment | Result | Notes |
+|-------|-------------|--------|-------|
+| `npm run test` | Local, no `DATABASE_URL` | **21 pass, 1 skip** | `membership.integration.test.ts` skipped |
+| `npm run lint` | Local | Pass | |
+| `npm run build` | Local, `.env.local` partial | Pass | |
+| `npm run db:migrate` | Local | **Blocked** | Empty Drizzle URL |
+| Playwright `audit-screenshots` | vs production URL | 12/12 pass | |
 
-| Date | Suite | Environment | Result | Notes |
-|------|-------|-------------|--------|-------|
-| 2026-12-12 | `npm run build` | Local, no `.env` | Pass | Clerk keys not required for build |
-| 2026-12-12 | `npm test` | Local | Pass | 6 RBAC tests |
+### Vitest files
+
+| File | Tests |
+|------|-------|
+| `rbac.test.ts` | 6 |
+| `org-slug.test.ts` | 5 |
+| `membership-access.test.ts` | 3 |
+| `app-nav.test.ts` | 3 |
+| `tokens.test.ts` | 3 |
+| `membership.integration.test.ts` | 1 skip + 1 pass |
 
 ## Scheduling stress tests
 
-| Scenario | Employees | Days | Wall time | Memory | Solver status | Validator | Notes |
-|----------|-----------|------|-----------|--------|---------------|-----------|-------|
-| S1 | 10 | 31 | | | | | |
-| S2 | 25 | 31 | | | | | |
-| S3 | 50 | 31 | | | | | |
-| S4 | 100 | 31 | | | | | |
-| S5 | 150 | 31 | | | | | |
-| S6 | 500 | 31 | | | | | |
-
-## Phase 1 — RBAC unit tests
-
-| Test | Date | Result |
-|------|------|--------|
-| `rbac.test.ts` (6 cases) | 2026-12-12 | Pass |
+Unchanged — solver not deployed.

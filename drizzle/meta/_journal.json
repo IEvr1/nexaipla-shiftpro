@@ -8,6 +8,13 @@
       "when": 1797103302628,
       "tag": "0000_loose_captain_marvel",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797200000000,
+      "tag": "0001_employee_invitations",
+      "breakpoints": true
     }
   ]
 }

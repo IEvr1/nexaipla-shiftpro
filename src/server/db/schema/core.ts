@@ -212,6 +212,31 @@ export const departmentManagerAssignments = pgTable(
   ],
 );
 
+export const employeeInvitations = pgTable(
+  "employee_invitations",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    organizationId: uuid("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    email: text("email").notNull(),
+    tokenHash: text("token_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    consumedAt: timestamp("consumed_at", { withTimezone: true }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdByUserId: uuid("created_by_user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("employee_invitations_token_hash_unique").on(t.tokenHash),
+    index("employee_invitations_org_idx").on(t.organizationId),
+  ],
+);
+
 export const auditLogs = pgTable(
   "audit_logs",
   {

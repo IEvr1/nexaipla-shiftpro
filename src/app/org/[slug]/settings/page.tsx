@@ -11,7 +11,7 @@ export default async function OrgSettingsPage({ params }: OrgSettingsProps) {
         <h2 className="text-2xl font-semibold tracking-tight">Organization settings</h2>
         <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
           Billing, locations, and member management will live here. Phase 1
-          placeholder — data is not persisted yet.
+          profile and billing placeholders — onboarding persists core setup.
         </p>
       </section>
 
@@ -25,8 +25,11 @@ export default async function OrgSettingsPage({ params }: OrgSettingsProps) {
           <li>Invite admins and audit log</li>
         </ul>
         <p className="mt-4">
-          <Link href={`/org/${slug}`} className="font-medium text-emerald-700 underline dark:text-emerald-400">
-            Back to onboarding
+          <Link
+            href={`/org/${slug}/onboarding`}
+            className="font-medium text-emerald-700 underline dark:text-emerald-400"
+          >
+            Onboarding wizard
           </Link>
         </p>
       </div>

@@ -30,7 +30,9 @@ const clerkAuthMiddleware = clerkMiddleware(async (auth, request) => {
   }
 
   if (request.nextUrl.pathname.startsWith("/org")) {
-    return;
+    const response = NextResponse.next();
+    response.headers.set("x-pathname", request.nextUrl.pathname);
+    return response;
   }
 
   if (request.nextUrl.pathname.startsWith("/api")) {
@@ -51,7 +53,9 @@ export default function middleware(request: NextRequest, event: NextFetchEvent) 
   if (!isClerkConfigured()) {
     const { pathname } = request.nextUrl;
     if (pathname.startsWith("/org") && pathname !== "/org") {
-      return NextResponse.next();
+      const response = NextResponse.next();
+      response.headers.set("x-pathname", pathname);
+      return response;
     }
     if (
       pathname.startsWith("/api") ||

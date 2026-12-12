@@ -2,67 +2,65 @@
 
 Last updated: 2026-12-12
 
-**Frontend:** Phase UI-1 marketing site complete — see [UI_PROGRESS.md](./UI_PROGRESS.md).
+**Frontend:** Phase UI-1 marketing · Phase UI-2 app shell — see [UI_PROGRESS.md](./UI_PROGRESS.md).
 
-**Deploy:** GitHub [nexaipla-shiftpro](https://github.com/IEvr1/nexaipla-shiftpro) · Vercel [shiftpro-pi.vercel.app](https://shiftpro-pi.vercel.app) — set Clerk/Neon env in Vercel; run DB migrations.
+**Deploy:** GitHub [nexaipla-shiftpro](https://github.com/IEvr1/nexaipla-shiftpro) · Vercel [shiftpro-pi.vercel.app](https://shiftpro-pi.vercel.app)
 
 ## Current phase
 
 **Phase 0** — ✅ Complete  
-**Phase 1** — 🔄 In progress (~70%)
+**Phase 1** — ✅ Complete (code); ⏳ Neon migrate/RLS apply in target env  
+**Phase 2** — ✅ MVP employees/invites/import (code)
 
-## Phase 0 deliverables
+## Step 2 — Phase 1 backend foundation ✅
+
+| Item | Status | Evidence |
+|------|--------|----------|
+| `.env.local` DATABASE_URL | ⏳ Blocker | Only `VERCEL_OIDC_TOKEN` present locally |
+| `npm run db:migrate` | ⏳ Skipped | `drizzle-kit migrate` — empty `url` |
+| RLS SQL | ✅ Documented | `scripts/apply-rls.md` + `drizzle/rls/001_tenant_policies.sql` |
+| Org create + membership | ✅ | `createOrganizationAction`, `createOrganizationWithAdmin` |
+| `ensureUserFromClerk()` | ✅ | `src/server/users/ensure-user.ts`, `POST /api/users/sync` |
+| `/org/[slug]` layout guards | ✅ | slug → org, membership, `notFound` / forbidden |
+| Slug + membership tests | ✅ | `org-slug.test.ts`, `membership-access.test.ts` |
+| `npm run test` / lint / build | ✅ | 21 pass, 1 skipped integration; build pass |
+
+## Step 5 — Phase 2 employees ✅ (MVP)
 
 | Item | Status |
 |------|--------|
-| Repository inspection | ✅ Greenfield `shiftpro/` |
-| ARCHITECTURE.md | ✅ |
-| DATABASE_SCHEMA.md | ✅ |
-| AUTHORIZATION_MATRIX.md | ✅ |
-| RULE_CATALOG.md | ✅ (68 rule types) |
-| SCHEDULING_ENGINE.md / VALIDATION_ENGINE.md | ✅ |
-| SECURITY.md / PRIVACY_REQUIREMENTS.md | ✅ |
-| TEST_PLAN.md / TEST_RESULTS.md | ✅ |
-| DEVELOPMENT_ROADMAP.md / DEPLOYMENT.md | ✅ |
-| MASTER_SPECIFICATION.md / README.md | ✅ |
-| KNOWN_LIMITATIONS.md | ✅ |
-| .env.example / .cursor/rules | ✅ |
+| Employee directory + search | ✅ `/org/[slug]/employees` |
+| Add employee | ✅ `/employees/new` |
+| Invitations table + migration | ✅ `0001_employee_invitations.sql` |
+| Invite link (hashed token) | ✅ `src/server/invitations/tokens.ts` + tests |
+| CSV template + import UI | ✅ API template + client preview/commit |
+| Employee mobile `/me` | ✅ Synthetic week stub, read-only |
 
-## Phase 1 deliverables
-
-| Item | Status | Notes |
-|------|--------|-------|
-| Next.js 16 + Tailwind 4 | ✅ | |
-| shadcn/ui init | ✅ | Button component |
-| Clerk middleware + sign-in/up | ✅ | Needs `.env.local` keys |
-| Landing page (pricing stub) | ✅ | |
-| Org route `/org/[slug]` | ✅ | Membership DB check pending |
-| Drizzle schema (core tables) | ✅ | Migration `0000_loose_captain_marvel.sql` |
-| RLS policy SQL | ✅ | Manual apply post-migrate |
-| RBAC helpers + Vitest | ✅ | 6 tests passing |
-| Vercel Analytics | ✅ | |
-| Neon migrate executed | ⏳ | Blocked without DATABASE_URL |
-| Organization API / wizard persistence | ⏳ | Next |
-| `npm run build` | ✅ | 2026-12-12 |
-| Playwright smoke | ⏳ | Phase 1 exit |
-
-## Blockers
+## Blockers (unchanged for local dev)
 
 | Blocker | Impact |
 |---------|--------|
-| Missing `CLERK_*` | Dev auth / production build may fail |
-| Missing Neon URL | Cannot apply migrations or membership checks |
+| Missing `DATABASE_URL` / `DATABASE_URL_DIRECT` | Migrate, membership, CRUD run in preview/demo mode |
+| Missing `CLERK_*` | Full auth on localhost; production has Vercel env |
+
+### SQL smoke (when DB available)
+
+```sql
+SELECT o.slug, m.role, m.status
+FROM organizations o
+JOIN memberships m ON m.organization_id = o.id
+LIMIT 5;
+```
 
 ## Test results (actual)
 
 | Date | Suite | Result |
 |------|-------|--------|
-| 2026-12-12 | Vitest `rbac.test.ts` | 6/6 pass |
+| 2026-12-12 | Vitest | 21 pass, 1 skipped (`membership.integration.test.ts`) |
 | 2026-12-12 | ESLint | Pass |
+| 2026-12-12 | `next build` | Pass |
+| 2026-12-12 | Playwright audit | 12/12 screenshots |
 
-## Next actions
+## Recommended Step 6
 
-1. Wire organization create/list server actions with Drizzle when Neon is configured.
-2. Resolve org slug → membership in `/org/[slug]` layout (403/404).
-3. Add Playwright config + landing smoke test.
-4. Add `create organization` onboarding step 1 UI.
+Phase 3 scheduling foundation: shift types schema, staffing requirements UI stub, wire department-scoped schedule read model (no edit toolbar until manager assignment).

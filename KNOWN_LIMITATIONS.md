@@ -15,14 +15,17 @@ Last updated: 2026-12-12
 | Billing | Live Stripe not enabled until authorized |
 | PWA offline | Full offline scheduling not supported |
 
-## Phase 1 technical
+## Phase 1–2 technical
 
 | Item | Status |
 |------|--------|
-| RLS policies | SQL provided; require Neon apply + integration test |
+| RLS policies | SQL provided; manual apply — see `scripts/apply-rls.md` |
 | Clerk without env | Auth routes degrade; build uses placeholder |
 | shadcn components | Minimal set until UI phases |
-| Playwright | Not wired in CI yet |
+| Playwright | Audit screenshot script only (`npm run test:audit-screenshots`) |
+| Employee invite accept flow | Link generated; `/invite/employee` acceptance UI not built |
+| XLSX import | CSV only for MVP |
+| Scheduling / departments CRUD pages | Placeholder modules except onboarding |
 
 ## Performance
 
