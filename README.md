@@ -25,6 +25,7 @@ Production-oriented, multi-tenant workforce scheduling and shift management SaaS
 | [UI_DESIGN_SYSTEM.md](./UI_DESIGN_SYSTEM.md) | Brand, tokens, components |
 | [PROGRESS.md](./PROGRESS.md) | Backend progress |
 | [UI_PROGRESS.md](./UI_PROGRESS.md) | Frontend progress |
+| [UI_AUDIT_REPORT.md](./UI_AUDIT_REPORT.md) | UI scores + screenshot index |
 
 ## Local development
 
@@ -45,20 +46,31 @@ Production-oriented, multi-tenant workforce scheduling and shift management SaaS
    npm run dev
    ```
 
-4. Apply RLS SQL manually after migrations:
-
-   `drizzle/rls/001_tenant_policies.sql`
+4. Apply all Drizzle migrations (`0000` + `0001_employee_invitations.sql`), then RLS — see [scripts/apply-rls.md](./scripts/apply-rls.md).
 
 5. Tests:
 
    ```bash
    npm test
    npm run lint
+   npm run test:audit-screenshots   # optional; hits production URL
    ```
+
+## Authenticated app (after Clerk + Neon)
+
+| Route | Purpose |
+|-------|---------|
+| `/org/create` | Create workspace |
+| `/org/{slug}/overview` | Org dashboard |
+| `/org/{slug}/onboarding` | Setup wizard (steps 1–4) |
+| `/org/{slug}/employees` | Directory, invites, CSV import |
+| `/org/{slug}/me` | Employee mobile view |
+
+Without `DATABASE_URL` / Clerk keys, org features run in preview mode or fail auth — configure `.env.local` and Vercel env vars.
 
 ## Project status
 
-**Phase 0** documentation complete. **Phase 1** foundation in progress (see [PROGRESS.md](./PROGRESS.md)). **Marketing (UI-1)** is deployed at [shiftpro-pi.vercel.app](https://shiftpro-pi.vercel.app). Source: [github.com/IEvr1/nexaipla-shiftpro](https://github.com/IEvr1/nexaipla-shiftpro). Features are not production-ready until acceptance criteria in the master specification are met.
+**Phase 1–2 / UI-2** largely implemented in code (see [PROGRESS.md](./PROGRESS.md), [UI_PROGRESS.md](./UI_PROGRESS.md), [UI_AUDIT_REPORT.md](./UI_AUDIT_REPORT.md)). **Production** requires Neon migrations + Clerk on Vercel: [shiftpro-pi.vercel.app](https://shiftpro-pi.vercel.app). Source: [github.com/IEvr1/nexaipla-shiftpro](https://github.com/IEvr1/nexaipla-shiftpro).
 
 ## Synthetic data
 

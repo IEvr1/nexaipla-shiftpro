@@ -30,12 +30,25 @@ Set `NEXT_PUBLIC_APP_URL` to the production alias. In **Clerk** → configure al
 
 ## Migrations
 
+From a machine with secrets (local `.env.local` or CI), using **`DATABASE_URL_DIRECT`**:
+
 ```bash
-npm run db:generate
 npm run db:migrate
 ```
 
+Includes `drizzle/0000_*.sql` and `0001_employee_invitations.sql`. Then apply RLS: [scripts/apply-rls.md](./scripts/apply-rls.md).
+
 Use direct connection for `db:migrate`. Never run migrations with app runtime role if it lacks DDL.
+
+**Vercel:** set `DATABASE_URL` (pooled) and `DATABASE_URL_DIRECT` in project env, run migrate locally against the same Neon branch, or use a protected GitHub Action — do not embed direct URL in client builds.
+
+## Post-deploy smoke (steps 2–5)
+
+1. Sign in at production URL.
+2. `/org/create` → new workspace.
+3. `/org/{slug}/onboarding` → complete steps 1–4.
+4. `/org/{slug}/employees` → add employee or CSV import.
+5. `/org/{slug}/me` → employee view (membership required).
 
 ## Solver (Phase 4)
 
