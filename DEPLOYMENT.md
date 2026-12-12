@@ -36,7 +36,7 @@ From a machine with secrets (local `.env.local` or CI), using **`DATABASE_URL_DI
 npm run db:migrate
 ```
 
-Includes `0000`, `0001_employee_invitations.sql`, and `0002_overjoyed_boomerang.sql` (scheduling). Then apply RLS `001` + `002`: [scripts/apply-rls.md](./scripts/apply-rls.md).
+Includes through `0003_massive_microchip.sql` (solver + schedule tables). Then apply RLS `001`–`003`: [scripts/apply-rls.md](./scripts/apply-rls.md).
 
 Use direct connection for `db:migrate`. Never run migrations with app runtime role if it lacks DDL.
 
@@ -50,6 +50,7 @@ Use direct connection for `db:migrate`. Never run migrations with app runtime ro
 4. `/org/{slug}/employees` → add employee or CSV import.
 5. `/org/{slug}/me` → employee view (membership required).
 6. Phase 3: `/org/{slug}/settings/shifts`, `.../rules`, `.../exceptions`, `.../departments/{id}/staffing`.
+7. Phase 4/5: `/org/{slug}/departments/{id}/schedule` → **Generate** (requires `SOLVER_SERVICE_*` pointing at a running solver).
 
 ## Solver (Phase 4)
 
