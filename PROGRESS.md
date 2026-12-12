@@ -4,6 +4,8 @@ Last updated: 2026-12-12
 
 **Frontend:** Phase UI-1 marketing site complete — see [UI_PROGRESS.md](./UI_PROGRESS.md).
 
+**Deploy:** GitHub [nexaipla-shiftpro](https://github.com/IEvr1/nexaipla-shiftpro) · Vercel [shiftpro-pi.vercel.app](https://shiftpro-pi.vercel.app) — set Clerk/Neon env in Vercel; run DB migrations.
+
 ## Current phase
 
 **Phase 0** — ✅ Complete  

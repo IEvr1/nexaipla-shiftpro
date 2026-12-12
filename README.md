@@ -58,7 +58,7 @@ Production-oriented, multi-tenant workforce scheduling and shift management SaaS
 
 ## Project status
 
-**Phase 0** documentation complete. **Phase 1** foundation in progress (see [PROGRESS.md](./PROGRESS.md)). Features are not production-ready until acceptance criteria in the master specification are met.
+**Phase 0** documentation complete. **Phase 1** foundation in progress (see [PROGRESS.md](./PROGRESS.md)). **Marketing (UI-1)** is deployed at [shiftpro-pi.vercel.app](https://shiftpro-pi.vercel.app). Source: [github.com/IEvr1/nexaipla-shiftpro](https://github.com/IEvr1/nexaipla-shiftpro). Features are not production-ready until acceptance criteria in the master specification are met.
 
 ## Synthetic data
 

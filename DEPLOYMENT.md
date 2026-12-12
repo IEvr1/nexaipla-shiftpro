@@ -8,13 +8,25 @@
 | Preview | Vercel preview | Neon branch | Dev | Test |
 | Production | Vercel | Neon main (EU) | Production | **Requires authorization** |
 
+## Live references (2026-12-12)
+
+| Resource | URL |
+|----------|-----|
+| GitHub | https://github.com/IEvr1/nexaipla-shiftpro |
+| Vercel project | https://vercel.com/evri-s-projects/shiftpro |
+| Production | https://shiftpro-pi.vercel.app |
+
+Set `NEXT_PUBLIC_APP_URL` to the production alias. In **Clerk** → configure allowed redirect URLs and sign-in origins for `shiftpro-pi.vercel.app` (and preview `*.vercel.app` if using previews).
+
+**Deployment Protection:** Vercel may require authentication to view some deployment URLs; the public alias is intended for end users once Clerk/env are set.
+
 ## Vercel
 
-1. Import GitHub repo.
-2. Set environment variables from `.env.example`.
-3. Enable Vercel Analytics.
+1. Repo is connected: pushes to `master` trigger builds.
+2. Set environment variables from `.env.example` (Production + Preview).
+3. Vercel Analytics is included via `@vercel/analytics` in the app.
 4. `DATABASE_URL` — pooled Neon URL.
-5. `DATABASE_URL_DIRECT` — migrations in CI only.
+5. `DATABASE_URL_DIRECT` — migrations (CI or local direct host).
 
 ## Migrations
 
