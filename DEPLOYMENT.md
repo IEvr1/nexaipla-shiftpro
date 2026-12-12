@@ -36,7 +36,7 @@ From a machine with secrets (local `.env.local` or CI), using **`DATABASE_URL_DI
 npm run db:migrate
 ```
 
-Includes `drizzle/0000_*.sql` and `0001_employee_invitations.sql`. Then apply RLS: [scripts/apply-rls.md](./scripts/apply-rls.md).
+Includes `0000`, `0001_employee_invitations.sql`, and `0002_overjoyed_boomerang.sql` (scheduling). Then apply RLS `001` + `002`: [scripts/apply-rls.md](./scripts/apply-rls.md).
 
 Use direct connection for `db:migrate`. Never run migrations with app runtime role if it lacks DDL.
 
@@ -49,6 +49,7 @@ Use direct connection for `db:migrate`. Never run migrations with app runtime ro
 3. `/org/{slug}/onboarding` → complete steps 1–4.
 4. `/org/{slug}/employees` → add employee or CSV import.
 5. `/org/{slug}/me` → employee view (membership required).
+6. Phase 3: `/org/{slug}/settings/shifts`, `.../rules`, `.../exceptions`, `.../departments/{id}/staffing`.
 
 ## Solver (Phase 4)
 

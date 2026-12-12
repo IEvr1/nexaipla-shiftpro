@@ -46,7 +46,7 @@ Production-oriented, multi-tenant workforce scheduling and shift management SaaS
    npm run dev
    ```
 
-4. Apply all Drizzle migrations (`0000` + `0001_employee_invitations.sql`), then RLS — see [scripts/apply-rls.md](./scripts/apply-rls.md).
+4. Apply Drizzle migrations (`0000`, `0001`, `0002` scheduling), then RLS `001` + `002` — see [scripts/apply-rls.md](./scripts/apply-rls.md).
 
 5. Tests:
 
@@ -65,12 +65,16 @@ Production-oriented, multi-tenant workforce scheduling and shift management SaaS
 | `/org/{slug}/onboarding` | Setup wizard (steps 1–4) |
 | `/org/{slug}/employees` | Directory, invites, CSV import |
 | `/org/{slug}/me` | Employee mobile view |
+| `/org/{slug}/settings/shifts` | Shift types (org admin) |
+| `/org/{slug}/departments/{id}/staffing` | Staffing requirements |
+| `/org/{slug}/rules` | Scheduling rules MVP |
+| `/org/{slug}/exceptions` | Manual exceptions |
 
 Without `DATABASE_URL` / Clerk keys, org features run in preview mode or fail auth — configure `.env.local` and Vercel env vars.
 
 ## Project status
 
-**Phase 1–2 / UI-2** largely implemented in code (see [PROGRESS.md](./PROGRESS.md), [UI_PROGRESS.md](./UI_PROGRESS.md), [UI_AUDIT_REPORT.md](./UI_AUDIT_REPORT.md)). **Production** requires Neon migrations + Clerk on Vercel: [shiftpro-pi.vercel.app](https://shiftpro-pi.vercel.app). Source: [github.com/IEvr1/nexaipla-shiftpro](https://github.com/IEvr1/nexaipla-shiftpro).
+**Phase 3** scheduling foundation (shift types, staffing, rules MVP) is on `master` — see [PROGRESS.md](./PROGRESS.md). **Production** still requires `npm run db:migrate` + RLS on Neon and Clerk env on Vercel: [shiftpro-pi.vercel.app](https://shiftpro-pi.vercel.app). Source: [github.com/IEvr1/nexaipla-shiftpro](https://github.com/IEvr1/nexaipla-shiftpro).
 
 ## Synthetic data
 
