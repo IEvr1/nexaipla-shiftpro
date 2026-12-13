@@ -53,7 +53,7 @@ export default async function DepartmentSchedulePage({ params }: SchedulePagePro
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           {departmentName} — {m.schedule.subtitle}
         </p>
-        <p className="text-xs text-zinc-500">{m.phase4Note}</p>
+        <p className="text-xs text-zinc-500">{m.phase5Note}</p>
       </header>
 
       <DepartmentSchedulePanel
@@ -61,6 +61,9 @@ export default async function DepartmentSchedulePage({ params }: SchedulePagePro
         departmentId={deptId}
         demo={view.demo}
         canGenerate={view.canGenerate}
+        canEdit={view.canEdit}
+        versionState={view.versionState}
+        shiftTypes={view.shiftTypes}
         period={view.period}
         dates={view.dates}
         rows={view.rows}

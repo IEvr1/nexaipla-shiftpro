@@ -25,7 +25,7 @@ Last updated: 2026-12-12 (Phase 4/5 MVP)
 | Playwright | Audit screenshot script only (`npm run test:audit-screenshots`) |
 | Employee invite accept flow | Link generated; `/invite/employee` acceptance UI not built |
 | XLSX import | CSV only for MVP |
-| Schedule editor | Read-only month grid; no manual cell edit or publish yet |
+| Schedule editor | Draft cell edits + publish; drag/copy and multi-shift per day not built |
 | Solver | In-memory job store in Python MVP; DB tracks jobs in Postgres |
 
 ## Performance

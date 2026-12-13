@@ -230,6 +230,7 @@
   "scheduling": {
     "demoNoDb": "Demo mode — database not configured; forms are visible but not persisted.",
     "phase4Note": "MVP solver and draft validation are available; full publish gate ships in Phase 5.",
+    "phase5Note": "Managers can edit draft cells, validate rules, and publish. Generate still creates a new solver draft.",
     "shiftTypes": {
       "title": "Shift types",
       "subtitle": "Org-wide shift templates with colors and paid minutes.",
@@ -279,16 +280,30 @@
     },
     "schedule": {
       "title": "Department schedule",
-      "subtitle": "Read-only month view (draft assignments from solver).",
+      "subtitle": "Month grid with solver generate, manual draft edits, and publish.",
       "link": "Schedule",
       "generate": "Generate schedule",
       "generating": "Running solver…",
       "jobStatus": "Job status",
       "solverStatus": "Solver status",
-      "emptyGrid": "No assignments for this period yet. Active managers can run Generate.",
+      "emptyGrid": "No employees in this department yet, or no assignments for this period. Run Generate or pick shifts per cell.",
       "readOnly": "Read-only — active department manager required to generate.",
       "periodLabel": "Period",
-      "demoNoDb": "Demo mode — configure DATABASE_URL and SOLVER_SERVICE_URL to persist and generate."
+      "demoNoDb": "Demo mode — configure DATABASE_URL and SOLVER_SERVICE_URL to persist and generate.",
+      "versionDraft": "Draft — not published",
+      "versionPublished": "Published — edits fork a new draft",
+      "clearShift": "Off",
+      "validate": "Validate",
+      "validating": "Validating…",
+      "publish": "Publish",
+      "publishing": "Publishing…",
+      "validationSummary": "No blocking issues",
+      "blockingCount": "Blocking issues",
+      "warningCount": "warnings",
+      "publishBlocked": "Fix blocking validation issues before publish.",
+      "publishSuccess": "Schedule published.",
+      "noScheduleToPublish": "Nothing to validate yet — generate or assign shifts first.",
+      "editHint": "Choose a shift per cell while the version is draft. Publishing locks the grid until you generate or edit again (creates a new draft)."
     },
     "rules": {
       "title": "Scheduling rules",

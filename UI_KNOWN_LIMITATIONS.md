@@ -12,7 +12,7 @@
 
 - **Rule builder Advanced mode** is a stub; Basic mode implements three catalog rules with typed parameters only.
 - **Solver** requires local/Cloud Run service (`SOLVER_SERVICE_URL`); Vercel does not run OR-Tools inline.
-- **Publish workflow / manual editor** not shipped — draft grid + Generate only (Phase 5 starter).
+- **Advanced editor** (drag-fill, multi-shift per day) not shipped — per-cell dropdown + publish MVP only.
 - **Validation** covers three MVP rule types in TS; full catalog still incremental.
 - **Org app i18n** loads `scheduling.*` strings from `en.json`/`el.json` via org `default_locale`; full org UI localization is incremental.
 - **Shift type color** uses native color input; stored as `#RRGGBB`.

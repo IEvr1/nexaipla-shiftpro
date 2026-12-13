@@ -13,7 +13,7 @@ Last updated: 2026-12-12
 **Phase 2** — ✅ MVP employees/invites/import (code)  
 **Phase 3** — ✅ Scheduling foundation (code); ⏳ DB migrate when `DATABASE_URL` set  
 **Phase 4** — ✅ Scheduling engine MVP (code); ⏳ Cloud Run deploy + env on Vercel  
-**Phase 5** — 🚧 Starter (department schedule grid + generate); full editor/publish TBD
+**Phase 5** — ✅ MVP (grid edit drafts, validate, publish); advanced editor TBD
 
 ## Step 7 — Phase 4 scheduling engine MVP ✅
 
@@ -29,12 +29,14 @@ Last updated: 2026-12-12
 | Vitest | ✅ | +3 tests (`validate-schedule.test.ts`) |
 | pytest (solver) | ✅ | 3 pass in `services/solver` |
 
-## Step 8 — Phase 5 schedule UI starter ✅
+## Step 8 — Phase 5 schedule UI ✅
 
 | Item | Status | Evidence |
 |------|--------|----------|
-| Department month grid (read-only) | ✅ | `/org/[slug]/departments/[deptId]/schedule` |
+| Department month grid | ✅ | `/org/[slug]/departments/[deptId]/schedule` |
 | Generate → solver job + draft version | ✅ | `department-schedule-panel.tsx` |
+| Manual per-cell shift edit (draft / fork from published) | ✅ | `schedule-editor.ts`, `updateScheduleCellAction` |
+| Validate + publish (blocking gate) | ✅ | `validateDepartmentScheduleAction`, `publishDepartmentDraft` |
 | Departments nav link | ✅ | `departments/page.tsx` |
 
 ### Routes (AppShell)

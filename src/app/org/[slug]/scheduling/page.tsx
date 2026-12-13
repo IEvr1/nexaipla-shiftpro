@@ -25,7 +25,7 @@ export default async function SchedulingPage({ params }: Props) {
   return (
     <PlaceholderModulePage
       title="Scheduling"
-      description="Pick a department under Departments → Schedule for the read-only month grid and Generate (solver). Manual editing and publish remain Phase 5 follow-ups."
+      description="Pick a department under Departments → Schedule for the month grid, Generate, manual draft edits, and publish."
     />
   );
 }
